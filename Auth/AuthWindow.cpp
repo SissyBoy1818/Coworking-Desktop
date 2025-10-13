@@ -17,5 +17,5 @@ AuthWindow::AuthWindow(QWidget *parent)
     m_stackedWidget->addWidget(m_signIn);
     m_stackedWidget->addWidget(m_signUp);
 
-    m_stackedWidget->setCurrentWidget(m_signIn);
+    m_stackedWidget->setCurrentWidget(m_signUp);
 }
