@@ -107,4 +107,7 @@ SignInWidget::SignInWidget(QWidget *parent)
         QString style = file.readAll();
         this->setStyleSheet(style);
     }
+
+    connect(signInButton, &QPushButton::clicked, this, &SignInWidget::signIn);
+    connect(signUpButton, &QPushButton::clicked, this, &SignInWidget::toSignUp);
 }

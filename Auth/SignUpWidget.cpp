@@ -71,8 +71,8 @@ SignUpWidget::SignUpWidget(QWidget *parent)
     passwordConfirm->setMinimumHeight(30);
     passwordConfirm->setPlaceholderText("Confirm Password");
 
-    auto *signInButton = new QPushButton("Зарегистрироваться");
-    auto *signUpButton = new QPushButton("Войти в аккаунт");
+    auto *signUpButton = new QPushButton("Зарегистрироваться");
+    auto *signInButton = new QPushButton("Войти в аккаунт");
 
     signInButton->setMinimumHeight(30);
     signUpButton->setMinimumHeight(30);
@@ -99,9 +99,9 @@ SignUpWidget::SignUpWidget(QWidget *parent)
     mainLayout->addLayout(nameLayout);
     mainLayout->addWidget(email);
     mainLayout->addLayout(passLayout);
-    mainLayout->addWidget(signInButton);
-    mainLayout->addLayout(delimLayout);
     mainLayout->addWidget(signUpButton);
+    mainLayout->addLayout(delimLayout);
+    mainLayout->addWidget(signInButton);
 
     nameLayout->addWidget(fName);
     nameLayout->addWidget(lName);
@@ -117,8 +117,8 @@ SignUpWidget::SignUpWidget(QWidget *parent)
     setAttribute(Qt::WA_StyledBackground, true);
     setObjectName("authForm");
 
-    signInButton->setObjectName("inBtn");
-    signUpButton->setObjectName("upBtn");
+    signInButton->setObjectName("upBtn");
+    signUpButton->setObjectName("inBtn");
 
     QFile file(":/styles/authStyle");
     if (file.open(QIODevice::ReadOnly)) {
@@ -130,4 +130,7 @@ SignUpWidget::SignUpWidget(QWidget *parent)
     QWidget::setTabOrder(lName, email);
     QWidget::setTabOrder(email, password);
     QWidget::setTabOrder(password, passwordConfirm);
+
+    connect(signUpButton, &QPushButton::clicked, this, &SignUpWidget::signUp);
+    connect(signInButton, &QPushButton::clicked, this, &SignUpWidget::toSignIn);
 }

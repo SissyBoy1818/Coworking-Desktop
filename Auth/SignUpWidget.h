@@ -9,7 +9,11 @@ class SignUpWidget : public QWidget
 public:
     explicit SignUpWidget(QWidget *parent = nullptr);
 
+private slots:
+    void signUp();
+
 signals:
+    void toSignIn();
 };
 
 #endif // SIGNUPWIDGET_H
