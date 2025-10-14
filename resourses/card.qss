@@ -23,6 +23,11 @@
     color: #000000;
 }
 
+#TimeButton[booked="true"] {
+    background-color: #D3723A;
+    color: #505050;
+}
+
 
 #Cabinet {
     font-size: 14pt;

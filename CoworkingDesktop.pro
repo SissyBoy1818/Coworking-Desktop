@@ -12,7 +12,8 @@ SOURCES += \
     Auth/AuthWindow.cpp \
     Auth/SignInWidget.cpp \
     Auth/SignUpWidget.cpp \
-    Booking/WorkspaceCard.cpp \
+    Booking/BookingBoard.cpp \
+    Booking/WorkplaceCard.cpp \
     Main/WindowManager.cpp \
     main.cpp
 
@@ -20,7 +21,8 @@ HEADERS += \
     Auth/AuthWindow.h \
     Auth/SignInWidget.h \
     Auth/SignUpWidget.h \
-    Booking/WorkspaceCard.h \
+    Booking/BookingBoard.h \
+    Booking/WorkplaceCard.h \
     Main/WindowManager.h
 
 # Default rules for deployment.

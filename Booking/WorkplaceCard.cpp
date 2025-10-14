@@ -1,4 +1,4 @@
-#include "WorkspaceCard.h"
+#include "WorkplaceCard.h"
 
 #include <QVBoxLayout>
 #include <QGridLayout>
@@ -6,10 +6,9 @@
 #include <QLabel>
 #include <QFile>
 
-WorkspaceCard::WorkspaceCard(QWidget *parent)
+WorkplaceCard::WorkplaceCard(QWidget *parent)
     : QWidget{parent}
 {
-    //setFixedSize(480, 180);
     setObjectName("WorkspaceCard");
     setAttribute(Qt::WA_StyledBackground, true);
 
@@ -31,9 +30,11 @@ WorkspaceCard::WorkspaceCard(QWidget *parent)
             int hour = btn->text().left(2).toInt();
             hour = hour ? hour : btn->text().left(1).toInt();
             if (checked)
-                chosen.append(hour);
+                m_chosen.append(hour);
             else
-                chosen.removeIf([hour](int val){return val == hour;});
+                m_chosen.removeIf([hour](int val){return val == hour;});
+
+            qDebug() << m_chosen;
         });
     }
 
@@ -52,25 +53,17 @@ WorkspaceCard::WorkspaceCard(QWidget *parent)
     }
 }
 
-void WorkspaceCard::setEnabled(const QList<int> &hours)
+void WorkplaceCard::setEnabled(const QList<int> &hours, bool enable, bool booked)
 {
     for (int hour : hours){
         auto *btn = qobject_cast<QPushButton*>
             (m_gridLayout->itemAtPosition((hour-8)/5, (hour-8)%5)->widget());
-        btn->setEnabled(true);
+        btn->setEnabled(enable);
+        btn->setProperty("booked", booked);
     }
 }
 
-QList<int> WorkspaceCard::getHours() const
+QList<int> WorkplaceCard::getHours() const
 {
-    return chosen;
-}
-
-void WorkspaceCard::setDisabled(const QList<int> &hours)
-{
-    for (int hour : hours){
-        auto *btn = qobject_cast<QPushButton*>
-            (m_gridLayout->itemAtPosition((hour-8)/5, (hour-8)%5)->widget());
-        btn->setEnabled(false);
-    }
+    return m_chosen;
 }
