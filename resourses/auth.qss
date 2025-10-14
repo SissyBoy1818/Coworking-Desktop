@@ -15,7 +15,7 @@ QPushButton#inBtn {
     color: rgb(255, 255, 255);
     border-radius: 6px;
     font-size: 11;
-    font-weight: semibold;
+    font-weight: 600;
 }
 QPushButton#inBtn:hover {
     background-color: rgb(230, 145, 4);

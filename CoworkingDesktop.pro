@@ -12,6 +12,7 @@ SOURCES += \
     Auth/AuthWindow.cpp \
     Auth/SignInWidget.cpp \
     Auth/SignUpWidget.cpp \
+    Booking/WorkspaceCard.cpp \
     Main/WindowManager.cpp \
     main.cpp
 
@@ -19,6 +20,7 @@ HEADERS += \
     Auth/AuthWindow.h \
     Auth/SignInWidget.h \
     Auth/SignUpWidget.h \
+    Booking/WorkspaceCard.h \
     Main/WindowManager.h
 
 # Default rules for deployment.
@@ -27,7 +29,8 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 DISTFILES += \
-	resourses/auth.qss
+	resourses/auth.qss \
+	resourses/card.qss
 
 RESOURCES += \
 	resourses.qrc

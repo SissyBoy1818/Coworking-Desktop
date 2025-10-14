@@ -134,3 +134,8 @@ SignUpWidget::SignUpWidget(QWidget *parent)
     connect(signUpButton, &QPushButton::clicked, this, &SignUpWidget::signUp);
     connect(signInButton, &QPushButton::clicked, this, &SignUpWidget::toSignIn);
 }
+
+void SignUpWidget::signUp()
+{
+
+}

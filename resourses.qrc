@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/styles">
         <file alias="authStyle">resourses/auth.qss</file>
+        <file alias="cardStyle">resourses/card.qss</file>
     </qresource>
 </RCC>
