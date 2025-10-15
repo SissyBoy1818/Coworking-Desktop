@@ -9,6 +9,7 @@
 WorkplaceCard::WorkplaceCard(QWidget *parent)
     : QWidget{parent}
 {
+    setMinimumSize(480, 180);
     setObjectName("WorkspaceCard");
     setAttribute(Qt::WA_StyledBackground, true);
 
