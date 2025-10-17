@@ -3,4 +3,7 @@
         <file alias="authStyle">resourses/auth.qss</file>
         <file alias="cardStyle">resourses/card.qss</file>
     </qresource>
+    <qresource prefix="/bd">
+        <file alias="fake_bd">resourses/fake_bd.json</file>
+    </qresource>
 </RCC>

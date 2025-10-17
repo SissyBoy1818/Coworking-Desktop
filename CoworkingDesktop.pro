@@ -15,6 +15,7 @@ SOURCES += \
     Booking/BookingBoard.cpp \
     Booking/WorkplaceCard.cpp \
     Main/WindowManager.cpp \
+    Network/DatabaseConnection.cpp \
     main.cpp
 
 HEADERS += \
@@ -23,7 +24,9 @@ HEADERS += \
     Auth/SignUpWidget.h \
     Booking/BookingBoard.h \
     Booking/WorkplaceCard.h \
-    Main/WindowManager.h
+    Main/WindowManager.h \
+    Network/DataStructures.h \
+    Network/DatabaseConnection.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -32,7 +35,8 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 DISTFILES += \
 	resourses/auth.qss \
-	resourses/card.qss
+	resourses/card.qss \
+	resourses/fake_bd.json
 
 RESOURCES += \
 	resourses.qrc

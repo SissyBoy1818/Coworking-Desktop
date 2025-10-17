@@ -1,5 +1,6 @@
 #include "Main/WindowManager.h"
 #include "Booking/BookingBoard.h"
+#include "Network/DatabaseConnection.h"
 
 #include <QApplication>
 
@@ -10,6 +11,9 @@ int main(int argc, char *argv[])
 
     BookingBoard b;
     b.show();
+
+    DatabaseConnection bd;
+    bd.downloadWorkplaces();
 
     return a.exec();
 }

@@ -3,11 +3,12 @@
 #include <QVBoxLayout>
 #include <QGridLayout>
 #include <QPushButton>
+#include <QStyle>
 #include <QLabel>
 #include <QFile>
 
-WorkplaceCard::WorkplaceCard(QWidget *parent)
-    : QWidget{parent}
+WorkplaceCard::WorkplaceCard(int id, const QString &office, QWidget *parent)
+    : QWidget{parent}, m_id{id}
 {
     setMinimumSize(480, 180);
     setObjectName("WorkspaceCard");
@@ -16,8 +17,8 @@ WorkplaceCard::WorkplaceCard(QWidget *parent)
     auto* verLayout = new QVBoxLayout(this);
     m_gridLayout = new QGridLayout;
 
-    auto *cabinet = new QLabel("Cab. 4-101");
-    cabinet->setObjectName("Cabinet");
+    auto *officeLabel = new QLabel(office);
+    officeLabel->setObjectName("Cabinet");
 
     for (int i = 8; i < 23; ++i) {
         auto* btn = new QPushButton(QString::number(i) + QString(":00"));
@@ -44,7 +45,7 @@ WorkplaceCard::WorkplaceCard(QWidget *parent)
     m_gridLayout->setContentsMargins(0,0,0,0);
     m_gridLayout->setSpacing(5);
 
-    verLayout->addWidget(cabinet, 0);
+    verLayout->addWidget(officeLabel, 0);
     verLayout->addLayout(m_gridLayout, 10);
 
     QFile file(":/styles/cardStyle");
@@ -61,6 +62,9 @@ void WorkplaceCard::setEnabled(const QList<int> &hours, bool enable, bool booked
             (m_gridLayout->itemAtPosition((hour-8)/5, (hour-8)%5)->widget());
         btn->setEnabled(enable);
         btn->setProperty("booked", booked);
+        btn->style()->unpolish(btn);
+        btn->style()->polish(btn);
+        btn->update();
     }
 }
 

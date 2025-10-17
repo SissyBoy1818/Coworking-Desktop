@@ -9,14 +9,15 @@ class WorkplaceCard : public QWidget
 {
     Q_OBJECT
 public:
-    explicit WorkplaceCard(QWidget *parent = nullptr);
+    explicit WorkplaceCard(int id, const QString &office, QWidget *parent = nullptr);
 
     QList<int> getHours() const;
 
 private:
-    QGridLayout *m_gridLayout;
-
+    int m_id;
     QList<int> m_chosen;
+
+    QGridLayout *m_gridLayout;
 
 public slots:
     void setEnabled (const QList<int> &hours, bool enable, bool booked = false);

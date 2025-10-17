@@ -1,30 +1,67 @@
 #include "BookingBoard.h"
 
+#include "Network/DatabaseConnection.h"
 #include "Booking/WorkplaceCard.h"
-#include <QListWidget>
 #include <QVBoxLayout>
+#include <QListWidget>
+#include <QPushButton>
 #include <QScrollBar>
 
 BookingBoard::BookingBoard(QWidget *parent)
-    : QWidget{parent}
+    : QWidget{parent}, m_database{new DatabaseConnection}
 {
     auto* layout = new QVBoxLayout(this);
-    auto *list = new QListWidget;
+    layout->setContentsMargins(0,0,0,0);
+    m_list = new QListWidget;
 
-    list->setViewMode(QListView::IconMode);
-    list->setResizeMode(QListView::Adjust);
-    list->setMovement(QListView::Movement::Snap);
-    list->setSpacing(30);
-    list->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
-    list->verticalScrollBar()->setSingleStep(10);
+    m_list->setViewMode(QListView::IconMode);
+    m_list->setResizeMode(QListView::Adjust);
+    m_list->setMovement(QListView::Snap);
+    m_list->setSpacing(30);
+    m_list->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+    m_list->verticalScrollBar()->setSingleStep(10);
 
-    for (int i = 0; i < 10; ++i) {
-        auto *item = new QListWidgetItem();
+    layout->addWidget(m_list);
+
+    m_bookButton = new QPushButton("Забронировать", this);
+    m_bookButton->setFixedSize(200, 40);
+    m_bookButton->raise();
+
+    connect(m_database, &DatabaseConnection::workplacesDownloaded, this, &BookingBoard::getWorkplaces);
+    connect(m_database, &DatabaseConnection::bookingsDownloaded, this, &BookingBoard::getBookings);
+
+    m_database->downloadWorkplaces();
+    m_database->downloadBookings();
+}
+
+void BookingBoard::getWorkplaces()
+{
+    auto workplaces = m_database->getWorkplaces();
+    for (int i = 0; i < workplaces.size(); ++i) {
+        auto *item = new QListWidgetItem(QString::number(workplaces[i].id));
         item->setSizeHint(QSize(480, 180));
 
-        list->addItem(item);
-        list->setItemWidget(item, new WorkplaceCard);
+        m_list->addItem(item);
+        m_list->setItemWidget(item, new WorkplaceCard(workplaces[i].id, workplaces[i].office));
     }
+}
 
-    layout->addWidget(list);
+void BookingBoard::getBookings()
+{
+    auto bookings = m_database->getBookings();
+    for (int i = 0; i < bookings.size(); ++i) {
+        auto item = m_list->findItems(QString::number(bookings[i].workplace_id),
+                                       Qt::MatchFlag::MatchFixedString).at(0);
+
+        auto *card = qobject_cast<WorkplaceCard*>(m_list->itemWidget(item));
+
+        if (card)
+            card->setEnabled(bookings[i].hours, false, true);
+    }
+}
+
+void BookingBoard::resizeEvent(QResizeEvent *event)
+{
+    m_bookButton->move(width() - 250, height() - 60);
+    QWidget::resizeEvent(event);
 }
